@@ -325,11 +325,12 @@
     <section class="vision">
         <div class="section-label">Research Vision</div>
         <p>
-            I'm drawn to questions about how transformer models work from the inside &mdash; how their
-            internal computations form, why they behave the way they do on particular inputs, and how we
-            can influence those behaviors at inference time. I don't see myself as specialized in one
-            narrow corner of interpretability; I follow questions where there's something genuinely
-            unclear and where I think careful analysis can help.
+            I study how transformers carry out a behavior from the inside: which attention heads read an
+            instruction or an answer, what they take from it through their keys and values, and why so much of
+            this computation is linear. I use what that shows to find circuits without gradients, to explain
+            why linear probes and steering vectors work, and to steer models more faithfully, for example by
+            compressing a style instruction into two vectors that its circuit reads the way it reads the
+            instruction.
         </p>
     </section>
 
@@ -344,17 +345,12 @@
                 <span class="paper-status review">Under Review</span>
             </div>
             <div class="paper-desc">
-                A language model writes in a style (a language, a format or a persona) when the prompt asks for it,
-                through a circuit of attention heads that read the instruction. Steering methods that work without
-                the instruction reuse this circuit, and a steering vector is largely the circuit's output at one
-                position, set at every position. <strong>Circuit-To-Go (CTG)</strong> instead fits two vectors on
-                chat-template tokens so that the circuit's heads read from them what they read from the instruction,
-                from <strong>six texts</strong>: the prompted and plain replies to three questions. CTG keeps much of
-                the instruction's split into keys, which get it read, and values, which set the style. Across
-                Llama-3-8B, Qwen2.5-7B and Gemma-2-9B and 30 languages and formats, <strong>CTG gives the style in
-                84&ndash;85% of replies</strong>, close to prompting (87%) and to a soft prompt trained on 100 replies
-                (87%), and well ahead of a soft prompt trained on the same three replies (61%) and of DiffMean
-                steering vectors (41%).
+                A style instruction such as &ldquo;Answer in Italian&rdquo; works through a few attention heads that
+                read it. <strong>Circuit-To-Go</strong> replaces the instruction with two vectors on chat-template
+                tokens, fitted from three questions so that these heads read from them what they read from the
+                instruction. Across three models and 30 languages and formats, the vectors give the style in
+                <strong>84&ndash;85% of replies</strong>, close to prompting's 87% and well ahead of DiffMean steering
+                vectors (41%).
             </div>
             <div class="paper-links">
                 <a href="ctg.html">Project page</a>
@@ -368,21 +364,12 @@
                 <span class="paper-status preprint">Preprint</span>
             </div>
             <div class="paper-desc">
-                Why do linear probes, sparse autoencoders, and activation steering consistently recover the
-                same structure from transformer representations? We argue this is a consequence of the
-                <strong>readout interface</strong>, not cross-entropy alone: linear unembedding makes every
-                logit margin a projection of the residual stream onto a fixed contrast direction, while
-                nonlinear readouts remove this necessity. A grokking ablation confirms the prediction&mdash;Fourier
-                (circular) embeddings emerge under linear or 2-layer readouts and vanish under deeper nonlinear
-                ones. From a sparse-superposition projection-error bound we derive the <strong>Self-Reference
-                Property</strong>: a class prompt's own activation acts as a label-free reference for its
-                feature direction, enabling zero-shot classification in a single forward pass, with SAE overlap
-                analysis confirming class-token and instance activations recruit the same dictionary atoms.
-                Validated across 8 classification tasks, 4 model families (LLaMA3-8B, Mistral-7B, GPT2-Small,
-                LLaMA3.2-3B), and 3 architectures (decoder-only LLMs, BERT, ViT/LLaVA). Extended to circuit
-                attribution: the projection-based variant <strong>SRP-BP outperforms AtP and AtP*</strong> on
-                IOI in GPT-2 small, with predicted vs. observed direct logit attribution matching at
-                <strong>slope 1.07, R<sup>2</sup>=0.92</strong>.
+                Why do linear probes, sparse autoencoders and activation steering keep recovering the same structure
+                from transformers? We argue it follows from the <strong>linear readout</strong>: the unembedding makes
+                every logit margin a projection onto a fixed direction, and in a grokking ablation Fourier embeddings
+                appear under linear readouts and vanish under deep nonlinear ones. The argument also gives the
+                <strong>Self-Reference Property</strong>: a class prompt's own activation is a label-free direction
+                for zero-shot classification (8 tasks, 4 model families).
             </div>
             <div class="paper-links">
                 <a href="https://arxiv.org/abs/2602.09783">arXiv</a>
@@ -397,17 +384,11 @@
                 <span class="paper-status preprint">Preprint</span>
             </div>
             <div class="paper-desc">
-                Circuit discovery and activation steering have developed as separate research threads&mdash;we
-                show they follow a single geometric principle. Answer tokens, processed in isolation, encode
-                the computational pathways that produce them (<strong>Circuit Fingerprint Hypothesis</strong>),
-                enabling gradient-free circuit discovery from geometric alignment alone. Validated on standard
-                benchmarks (IOI, SVA, MCQA) using CPR/CMD metrics (MIB) across GPT2-Small, Qwen2.5-0.5B,
-                Llama3.2-1B, and OPT-1.3B, achieving performance comparable to gradient-based methods
-                (EAP, EAP-IG). The same directions that identify circuit components also enable controlled
-                steering&mdash;<strong>geometric steering reaches 69.8% emotion-classification accuracy vs.
-                53.1% for instruction prompting</strong>, while preserving factual accuracy (89.6% vs. 91.2%
-                baseline)&mdash;and can be extended to discover feature circuits for emotions, languages, and
-                personas via prompt engineering alone, without task-specific datasets.
+                Answer tokens, processed on their own, encode the directions of the circuit that produces them (the
+                <strong>Circuit Fingerprint Hypothesis</strong>). This finds circuits by geometric alignment alone,
+                without gradients, on par with EAP and EAP-IG on IOI, SVA and MCQA across four model families. The
+                same directions steer the model, with <strong>69.8% emotion-classification accuracy against 53.1% for
+                instruction prompting</strong>.
             </div>
             <div class="paper-links">
                 <a href="https://arxiv.org/abs/2602.09784">arXiv</a>
@@ -423,10 +404,10 @@
                 <span class="paper-status">Poster &middot; NeurIPS 2026</span>
             </div>
             <div class="paper-desc" style="margin-top: 10px;">
-                Attention-head analysis and direct logit attribution applied to frozen vision-language models
-                (LLaVA), showing that a small number of <strong>contrastive grounding heads</strong> localize
-                referred objects&mdash;enabling training-free referring image segmentation without labeled data
-                or fine-tuning. Awarded a J2C Certification, given to roughly 10% of accepted TMLR papers.
+                In frozen vision-language models (LLaVA), a few <strong>contrastive grounding heads</strong>, found
+                without labels by comparing a target description with a contrastive one, localize the referred object.
+                The top 10 heads alone give training-free visual grounding, up to 28% above a training-free baseline
+                on RefCOCO. Awarded a J2C Certification, given to about 10% of accepted TMLR papers.
             </div>
             <div class="paper-links">
                 <a href="https://openreview.net/forum?id=CnrAiXbw8a">OpenReview</a>
@@ -451,12 +432,9 @@
                 <span class="paper-status">ICAIIC 2025</span>
             </div>
             <div class="paper-desc" style="margin-top: 10px;">
-                A framework for enhancing emotion-aware embeddings in transformer-based models.
-                Introduces continuous valence-arousal labels to guide contrastive learning (replacing
-                coarse polarity labels) and a gradient-based dynamic token perturbation mechanism that
-                targets sentiment-relevant tokens. Achieves up to 15.5% improvement on emotion
-                classification benchmarks over baseline models, with well-separated emotional clusters
-                validated through alignment-uniformity analysis.
+                We learn emotion-aware text embeddings with contrastive learning guided by <strong>continuous
+                valence&ndash;arousal labels</strong> instead of coarse polarity, and a gradient-based perturbation of
+                the sentiment-relevant tokens. This improves emotion classification by up to 15.5% over the baselines.
             </div>
             <div class="paper-links">
                 <a href="https://arxiv.org/abs/2502.20613">arXiv</a>
