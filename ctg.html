@@ -482,23 +482,30 @@
 
     <section class="prose">
         <div class="section-label">Results</div>
-        <p>Replies with the style (they pass IFEval's check) and their answer score (0&ndash;100, given by an LLM
-        judge; 0 without the style), averaged over Llama-3-8B-Instruct, Qwen2.5-7B-Instruct and Gemma-2-9B-it on 19
-        languages and 11 formats.</p>
+        <p>Averages over Llama-3-8B-Instruct, Qwen2.5-7B-Instruct and Gemma-2-9B-it on 19 languages and 11 formats,
+        unless noted. <strong>Style</strong>: replies that pass IFEval's check (%). <strong>Answer</strong>: an LLM
+        judge's score of the answer (0&ndash;100; 0 without the style). <strong>KL</strong>: how far the next-token
+        distributions are from the prompted model's on held-out texts (&times;10<sup>3</sup>; lower is closer).
+        <strong>Voice</strong>: with a voice asked for in the request together with a language, the judge's score for
+        the voice (0&ndash;100; Llama-3-8B-Instruct, 480 requests). &ndash;: not measured.</p>
         <table class="results">
             <thead>
-                <tr><th>Method</th><th>Style (%)</th><th>Answer score</th></tr>
+                <tr><th>Method</th><th>Style (%)</th><th>Answer</th><th>KL</th><th>Voice</th></tr>
             </thead>
             <tbody>
-                <tr><td>A-PSR</td><td>74.9</td><td>33.4</td></tr>
-                <tr><td>DiffMean (steering vector)</td><td>40.5</td><td>19.7</td></tr>
-                <tr><td>Soft prompt, 3 replies</td><td>61.0</td><td>20.7</td></tr>
-                <tr><td>Soft prompt, 100 replies</td><td>87.1</td><td>43.0</td></tr>
-                <tr class="ours"><td>CTG-R</td><td>83.9</td><td>42.1</td></tr>
-                <tr class="ours"><td>CTG-O</td><td>84.8</td><td>42.3</td></tr>
-                <tr class="reference"><td>Prompting (the instruction)</td><td>86.6</td><td>43.3</td></tr>
+                <tr><td>A-PSR</td><td>74.9</td><td>33.4</td><td>&ndash;</td><td>&ndash;</td></tr>
+                <tr><td>DiffMean (steering vector)</td><td>40.5</td><td>19.7</td><td>&ndash;</td><td>&ndash;</td></tr>
+                <tr><td>Soft prompt, 3 replies</td><td>61.0</td><td>20.7</td><td>908</td><td>31.1</td></tr>
+                <tr><td>Soft prompt, 100 replies</td><td>87.1</td><td>43.0</td><td>171</td><td>45.6</td></tr>
+                <tr class="ours"><td>CTG-R</td><td>83.9</td><td>42.1</td><td>18</td><td>56.2</td></tr>
+                <tr class="ours"><td>CTG-O</td><td>84.8</td><td>42.3</td><td>35</td><td>54.7</td></tr>
+                <tr class="reference"><td>Prompting (the instruction)</td><td>86.6</td><td>43.3</td><td>0</td><td>54.8</td></tr>
             </tbody>
         </table>
+        <p style="margin-top: 18px;">The soft prompt trained on 100 replies gives the style about as often as prompting,
+        but its next-token distributions are much further from the prompted model's (KL 171 against
+        18&ndash;35 for CTG), and it keeps less of a voice asked for alongside the style
+        (45.6 against 54.8 for prompting and 54.7&ndash;56.2 for CTG).</p>
     </section>
 
     <section>
