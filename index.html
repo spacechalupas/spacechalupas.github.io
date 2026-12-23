@@ -358,6 +358,22 @@
         </div>
 
         <div class="paper">
+            <div class="paper-title">Reading Is Not Answering: KV Cache Compression Before the Question</div>
+            <div class="paper-meta">
+                <span>Andrés Sáurez</span>
+                <span class="paper-status review">In Preparation</span>
+            </div>
+            <div class="paper-desc">
+                When a long context is compressed before the question is known, eviction can only follow how the model
+                reads the text. But heads read a context differently when the model answers a question about it: far
+                reading moves to other heads and other tokens. This <strong>answer mode</strong> comes with answering, not
+                with the question, so it can be measured once per model. We use it to choose which tokens each head
+                keeps, added to SnapKV, KeyDiff, Expected Attention and KVzip (<strong>higher scores in 226 of 256
+                comparisons</strong>), and how many, from how much the answers depend on each head.
+            </div>
+        </div>
+
+        <div class="paper">
             <div class="paper-title">Why Linear Interpretability Works: Invariant Subspaces from Architectural Constraints</div>
             <div class="paper-meta">
                 <span>Andrés Sáurez, Yousung Lee, Dongsoo Har</span>
