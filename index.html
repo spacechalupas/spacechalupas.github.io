@@ -317,7 +317,7 @@
         <div class="links">
             <a href="mailto:andres.saurez95@gmail.com">Email</a>
             <a href="https://scholar.google.com/citations?user=ZwJoZ2QAAAAJ&hl=en">Google Scholar</a>
-            <a href="https://github.com/SpaceBurritos">GitHub</a>
+            <a href="https://github.com/spacechalupas">GitHub</a>
             <a href="https://www.linkedin.com/in/andres-saurez-72b574196/">LinkedIn</a>
         </div>
     </header>
@@ -335,6 +335,31 @@
 
     <section>
         <div class="section-label">Publications</div>
+
+        <!-- VERIFY CO-AUTHORS AND VENUE BEFORE PUBLISHING -->
+        <div class="paper">
+            <div class="paper-title">Circuit-To-Go: Distilling Style Instructions by Matching Attention Reads</div>
+            <div class="paper-meta">
+                <span>Andrés Sáurez</span>
+                <span class="paper-status review">Under Review</span>
+            </div>
+            <div class="paper-desc">
+                A language model writes in a style (a language, a format or a persona) when the prompt asks for it,
+                through a circuit of attention heads that read the instruction. Steering methods that work without
+                the instruction reuse this circuit, and a steering vector is largely the circuit's output at one
+                position, set at every position. <strong>Circuit-To-Go (CTG)</strong> instead fits two vectors on
+                chat-template tokens so that the circuit's heads read from them what they read from the instruction,
+                from <strong>six texts</strong>: the prompted and plain replies to three questions. CTG keeps much of
+                the instruction's split into keys, which get it read, and values, which set the style. Across
+                Llama-3-8B, Qwen2.5-7B and Gemma-2-9B and 30 languages and formats, <strong>CTG gives the style in
+                84&ndash;85% of replies</strong>, close to prompting (87%) and to a soft prompt trained on 100 replies
+                (87%), and well ahead of a soft prompt trained on the same three replies (61%) and of DiffMean
+                steering vectors (41%).
+            </div>
+            <div class="paper-links">
+                <a href="ctg.html">Project page</a>
+            </div>
+        </div>
 
         <div class="paper">
             <div class="paper-title">Why Linear Interpretability Works: Invariant Subspaces from Architectural Constraints</div>
